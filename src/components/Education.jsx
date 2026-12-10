@@ -1,0 +1,37 @@
+import { education, awards, certifications } from '../data'
+
+function Row({ item }) {
+  return (
+    <div className="row">
+      <div><b>{item.title}</b><small>{item.place}</small></div>
+      {item.meta && (
+        <div className="r">
+          {item.meta.map((m, i) => <span key={m}>{i > 0 && <br />}{m}</span>)}
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default function Education() {
+  return (
+    <section id="education">
+      <div className="wrap">
+        <div className="eyebrow reveal">background</div>
+        <h2 className="sec-title reveal">Education &amp; recognition</h2>
+        <div className="two" style={{ marginTop: 40 }}>
+          <div className="list-card reveal">
+            <h3>Education</h3>
+            {education.map(e => <Row key={e.title} item={e} />)}
+            <h3 style={{ marginTop: 30 }}>Awards</h3>
+            {awards.map(a => <Row key={a.title} item={a} />)}
+          </div>
+          <div className="list-card reveal">
+            <h3>Certifications</h3>
+            {certifications.map(c => <Row key={c.title} item={c} />)}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,28 @@
+import { experience } from '../data'
+import Chips from './Chips'
+
+export default function Experience() {
+  return (
+    <section id="experience" className="alt">
+      <div className="wrap">
+        <div className="eyebrow reveal">experience</div>
+        <h2 className="sec-title reveal">Where I've worked</h2>
+        <p className="sec-sub reveal">From design internships to production banking software.</p>
+
+        <div className="timeline">
+          {experience.map(job => (
+            <div className="job reveal" key={job.title + job.company}>
+              <div className="job-head">
+                <h3>{job.title} <span className="co">@ {job.company}</span></h3>
+                <span className="when">{job.when}</span>
+              </div>
+              {job.summary && <p>{job.summary}</p>}
+              <ul>{job.points.map(p => <li key={p}>{p}</li>)}</ul>
+              <Chips items={job.tech} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
