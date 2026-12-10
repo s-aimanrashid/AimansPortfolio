@@ -23,7 +23,7 @@ function CountUp({ value, suffix = '' }) {
     return () => io.disconnect()
   }, [value])
 
-  return <b ref={ref}>{n}{suffix}</b>
+  return <b ref={ref}>{n.toLocaleString('en-US')}{suffix}</b>
 }
 
 export default function Hero() {

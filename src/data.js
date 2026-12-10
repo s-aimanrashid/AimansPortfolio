@@ -13,7 +13,7 @@ export const profile = {
 
 export const stats = [
   { value: 3, label: 'years of software engineering experience' },
-  { value: 250, suffix: '+', label: 'localized strings (English ↔ Urdu)' },
+  { value: 1000, suffix: '+', label: 'localized strings (English ↔ Urdu)' },
   { display: '1st', label: 'position holder, BS Software Engineering' },
   { display: '3.58', label: 'CGPA, BS Software Engineering' },
 ]
@@ -32,16 +32,20 @@ export const experience = [
     title: 'Software Engineer',
     company: 'CloudAsset',
     when: 'Dec 2024 — Present',
-    summary: 'I build and maintain web apps for banking and e‑commerce clients in an agile team, with daily standups and sprints.',
+    summary: 'I own client-facing banking and e‑commerce web applications from development through to production releases.',
     points: [
-      "Shipped Credit Card Bill Payment, Change Card PIN and debit-card e‑commerce enablement flows for a bank's internet banking platform.",
-      'Wrote 250+ localization strings so every screen of a digital account opening app works in both English and Urdu.',
-      'Built the Wishlist, E‑Wallet (partial and full payments), Discount, Return & Refund and Notify Me modules for an e‑commerce store.',
-      "Made the store's admin panel more stable with data fallbacks, a fix for order details failing on refresh, and a reworked responsive sidebar.",
-      'Managed global state and API integration with Redux Toolkit queries and mutations.',
-      'Refined complex form workflows with form management libraries and custom hooks for solid validation.',
+      'Took ownership of client-facing banking and e‑commerce web applications built with React.js, Next.js, TypeScript, Redux Toolkit, Tailwind CSS, Ant Design and Material UI, from development to production releases.',
+      'Managed an Internet Banking platform with customer-facing banking features.',
+      'Enabled bilingual (English/Urdu) experiences with 1,000+ localized strings across multiple projects.',
+      'Delivered key e‑commerce payment and checkout features, including E‑Wallet, discounts and return & refund flows.',
+      'Optimized e‑commerce admin workflows with faster search, clearer payment status and a responsive layout, improving usability by ~25%.',
+      'Resolved critical production bugs and added fallback handling to prevent crashes and improve overall reliability.',
+      'Optimized application performance through code splitting, reusable components and minimized unnecessary network requests.',
+      'Managed and prepared releases across QA, UAT and production through CI/CD pipelines, structured branching and merge conflict resolution.',
+      'Proactively spotted improvement opportunities and applied best practices to keep the codebase clean and maintainable.',
+      'Collaborated with designers, developers, QA and product teams through sprint planning and daily stand-ups to deliver high-quality software.',
     ],
-    tech: ['React.js', 'Next.js', 'TypeScript', 'Redux Toolkit', 'Firebase', 'Ant Design', 'PrimeReact', 'Tailwind'],
+    tech: ['React.js', 'Next.js', 'TypeScript', 'Redux Toolkit', 'Tailwind CSS', 'Ant Design', 'Material UI', 'PrimeReact', 'Firebase', 'CI/CD'],
   },
   {
     title: 'Software Engineer',
@@ -146,7 +150,7 @@ export const projects = [
     category: 'ecommerce',
     kind: 'Admin tooling · CloudAsset',
     title: 'E‑commerce Admin Panel',
-    summary: 'Stability and usability work for the team running the store.',
+    summary: 'Stability and usability work for the team running the store, improving admin usability by ~25%.',
     points: [
       'Reworked the sidebar so it never covers content, using a responsive layout and z-index fixes',
       'Fixed order details not loading on refresh by correcting hydration, data fetching and routing',
@@ -205,8 +209,8 @@ export const skills = [
   { group: 'Frontend', items: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3'] },
   { group: 'Backend', items: ['Java', 'Spring Boot', 'PostgreSQL', 'REST APIs'] },
   { group: 'State & data', items: ['Redux Toolkit', 'RTK Query', 'REST APIs', 'Firebase', 'i18n'] },
-  { group: 'UI libraries', items: ['Tailwind CSS', 'Ant Design', 'PrimeReact', 'CSS Modules'] },
-  { group: 'Design & workflow', items: ['Figma', 'Balsamiq', 'Git', 'Jira', 'Notion', 'Agile / Scrum'] },
+  { group: 'UI libraries', items: ['Tailwind CSS', 'Ant Design', 'Material UI', 'PrimeReact', 'CSS Modules'] },
+  { group: 'Design & workflow', items: ['Figma', 'Balsamiq', 'Git', 'CI/CD', 'Jira', 'Agile / Scrum'] },
   { group: 'Also familiar', items: ['Python', 'C', 'React Native', 'Power BI'] },
 ]
 
