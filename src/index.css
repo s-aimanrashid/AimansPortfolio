@@ -485,7 +485,7 @@ section.alt{background:var(--bg);border-block:1px solid var(--border)}
 /* Plain hero background */
 .hero-bg,.floaties{display:none!important}
 
-/* Frosty blue background */
+/* Very light lilac background */
 :root,[data-theme="dark"]{--bg:#0a111c;--bg-2:#101a28;--card:#131f30;--border:#1f2d42;--muted:#9aa8bd}
-[data-theme="light"]{--bg:#eef5fc;--bg-2:#e3eef9;--card:#ffffff;--border:#d6e3f2;--muted:#5d6b80}
+[data-theme="light"]{--bg:#f8f5ff;--bg-2:#f1ecfd;--card:#ffffff;--border:#e6dff7;--muted:#65627a}
 body{background:var(--bg)}
