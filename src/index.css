@@ -489,3 +489,7 @@ section.alt{background:var(--bg);border-block:1px solid var(--border)}
 :root,[data-theme="dark"]{--bg:#0a111c;--bg-2:#101a28;--card:#131f30;--border:#1f2d42;--muted:#9aa8bd}
 [data-theme="light"]{--bg:#f8f5ff;--bg-2:#f1ecfd;--card:#ffffff;--border:#e6dff7;--muted:#65627a}
 body{background:var(--bg)}
+
+/* Headline glyph fixes: room for italic tails/descenders, less tight spacing */
+.hero h1.kw em .kw-letter{padding:.04em .12em .24em .02em;margin:-.04em -.12em -.24em -.02em}
+.hero h1{letter-spacing:-.022em}
