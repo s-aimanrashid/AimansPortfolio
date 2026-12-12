@@ -1,18 +1,22 @@
 import { useEffect, useState } from 'react'
 import { motion, useMotionValue, useSpring } from 'motion/react'
 
-// Playful cursor: a dot, a springy ring that swells over links and cards,
-// a sparkle trail while moving and a little heart/star burst on click.
+// Star cursor: a glowing four-point star with a soft halo that follows on a
+// spring, a trail of twinkling stars while moving and a starburst on click.
 // Only on mouse devices; off when the visitor prefers reduced motion.
-const TRAIL = ['✦', '✧', '♡', '⋆']
-const BURST = ['♡', '✦', '✿', '⋆', '♡', '✧', '✦', '♡']
+const STAR = 'M12 0C12.9 6.6 17.4 11.1 24 12C17.4 12.9 12.9 17.4 12 24C11.1 17.4 6.6 12.9 0 12C6.6 11.1 11.1 6.6 12 0Z'
+const DARK = ['#ffd66b', '#ffb3d1', '#c9b8ff', '#ffffff', '#ffc98a']
+const LIGHT = ['#f0a20b', '#e0609a', '#7c5cf0', '#ff7a45', '#c84fd8']
+const rand = (a, b) => a + Math.random() * (b - a)
 
-function spawn(x, y, ch, cls, style = {}) {
+function spawnStar(x, y, cls, size, vars) {
   const el = document.createElement('span')
   el.className = cls
-  el.textContent = ch
   el.setAttribute('aria-hidden', 'true')
-  Object.assign(el.style, { left: `${x}px`, top: `${y}px` }, style)
+  const pal = document.documentElement.dataset.theme === 'light' ? LIGHT : DARK
+  const color = pal[(Math.random() * pal.length) | 0]
+  el.innerHTML = `<svg viewBox="0 0 24 24" width="${size}" height="${size}"><path d="${STAR}" fill="${color}"/></svg>`
+  Object.assign(el.style, { left: `${x}px`, top: `${y}px`, color }, vars)
   el.addEventListener('animationend', () => el.remove())
   document.body.appendChild(el)
 }
@@ -27,21 +31,22 @@ export default function Cursor() {
   const [visible, setVisible] = useState(false)
   const x = useMotionValue(-100)
   const y = useMotionValue(-100)
-  const rx = useSpring(x, { stiffness: 260, damping: 22, mass: 0.6 })
-  const ry = useSpring(y, { stiffness: 260, damping: 22, mass: 0.6 })
+  const hx = useSpring(x, { stiffness: 200, damping: 20, mass: 0.7 })
+  const hy = useSpring(y, { stiffness: 200, damping: 20, mass: 0.7 })
 
   useEffect(() => {
     if (!enabled) return
     document.documentElement.classList.add('fun-cursor')
-    let lx = 0, ly = 0, n = 0
+    let lx = 0, ly = 0
 
     const move = e => {
       x.set(e.clientX); y.set(e.clientY); setVisible(true)
       const dx = e.clientX - lx, dy = e.clientY - ly
-      if (dx * dx + dy * dy > 1400) {
+      if (dx * dx + dy * dy > 500) {
         lx = e.clientX; ly = e.clientY
-        spawn(e.clientX, e.clientY, TRAIL[n++ % TRAIL.length], 'cur-trail', {
-          '--r': `${(Math.random() * 60 - 30) | 0}deg`,
+        spawnStar(e.clientX + rand(-6, 6), e.clientY + rand(-6, 6), 'star-trail', rand(6, 14), {
+          '--dx': `${rand(-14, 14)}px`, '--dy': `${rand(10, 30)}px`, '--r': `${rand(-120, 120) | 0}deg`,
+          animationDuration: `${rand(0.7, 1.1)}s`,
         })
       }
       const t = e.target.closest?.('a, button, .filter')
@@ -49,14 +54,15 @@ export default function Cursor() {
     }
     const down = e => {
       setMode('down')
-      BURST.forEach((ch, i) => {
-        const a = (i / BURST.length) * Math.PI * 2 + Math.random() * 0.4
-        const d = 34 + Math.random() * 26
-        spawn(e.clientX, e.clientY, ch, 'cur-burst', {
-          '--dx': `${Math.cos(a) * d}px`, '--dy': `${Math.sin(a) * d}px`,
-          '--r': `${(Math.random() * 120 - 60) | 0}deg`,
+      const n = 12
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + rand(-0.2, 0.2)
+        const d = rand(40, 80)
+        spawnStar(e.clientX, e.clientY, 'star-burst', rand(8, 16), {
+          '--dx': `${Math.cos(a) * d}px`, '--dy': `${Math.sin(a) * d}px`, '--r': `${rand(-180, 180) | 0}deg`,
         })
-      })
+      }
+      spawnStar(e.clientX, e.clientY, 'star-flash', 46, {})
     }
     const up = () => setMode('')
     const leave = () => setVisible(false)
@@ -77,8 +83,19 @@ export default function Cursor() {
   if (!enabled) return null
   return (
     <div className={`cur ${mode} ${visible ? 'on' : ''}`} aria-hidden="true">
-      <motion.div className="cur-ring" style={{ x: rx, y: ry }}><span /></motion.div>
-      <motion.div className="cur-dot" style={{ x, y }}><span /></motion.div>
+      <motion.div className="cur-halo" style={{ x: hx, y: hy }}><span /></motion.div>
+      <motion.div className="cur-star" style={{ x, y }}>
+        <svg viewBox="0 0 24 24">
+          <defs>
+            <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#ffe7a3" />
+              <stop offset=".5" stopColor="#ffb3d1" />
+              <stop offset="1" stopColor="#b9a4ff" />
+            </linearGradient>
+          </defs>
+          <path d={STAR} fill="url(#starGrad)" />
+        </svg>
+      </motion.div>
     </div>
   )
 }

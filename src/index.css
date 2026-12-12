@@ -259,23 +259,32 @@ section.alt{background:var(--bg-2)}
 [data-theme="dark"] .b1{opacity:.08}[data-theme="dark"] .b2{opacity:.06}[data-theme="dark"] .b3{opacity:.06}
 .contact{background:radial-gradient(600px circle at 20% 0%,var(--pink-soft),transparent 60%),var(--bg-2)}
 
-/* ───────── fun cursor ───────── */
+/* ───────── star cursor ───────── */
 .fun-cursor,.fun-cursor *{cursor:none!important}
 .cur{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .25s}
 .cur.on{opacity:1}
-.cur-dot,.cur-ring{position:fixed;left:0;top:0;will-change:transform}
-.cur-dot span,.cur-ring span{position:absolute;display:block;border-radius:50%;transform:translate(-50%,-50%);transition:width .35s cubic-bezier(.34,1.56,.64,1),height .35s cubic-bezier(.34,1.56,.64,1),background .25s,border-color .25s,opacity .25s}
-.cur-dot span{width:8px;height:8px;background:var(--pink);box-shadow:0 0 12px var(--pink)}
-.cur-ring span{width:34px;height:34px;border:1.5px solid color-mix(in srgb,var(--accent) 70%,transparent)}
-.cur.link .cur-ring span{width:58px;height:58px;background:var(--pink-soft);border-color:var(--pink)}
-.cur.link .cur-dot span{width:4px;height:4px}
-.cur.card .cur-ring span{width:46px;height:46px;border-style:dashed;animation:spin 6s linear infinite}
-.cur.down .cur-ring span{width:22px;height:22px;background:var(--pink-soft)}
+.cur-star,.cur-halo{position:fixed;left:0;top:0;will-change:transform}
+.cur-star svg{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 6px rgba(255,190,220,.9)) drop-shadow(0 0 14px rgba(185,164,255,.6));animation:twinkle 2.4s ease-in-out infinite;transition:width .35s cubic-bezier(.34,1.56,.64,1),height .35s cubic-bezier(.34,1.56,.64,1)}
+[data-theme="light"] .cur-star svg{filter:drop-shadow(0 0 1px rgba(90,40,120,.55)) drop-shadow(0 0 8px rgba(224,96,154,.55))}
+@keyframes twinkle{0%,100%{transform:translate(-50%,-50%) rotate(0) scale(1)}50%{transform:translate(-50%,-50%) rotate(45deg) scale(.82)}}
+.cur-halo span{position:absolute;width:44px;height:44px;border-radius:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,179,209,.28),rgba(185,164,255,.14) 45%,transparent 70%);border:1px solid rgba(255,179,209,.25);
+  transition:width .4s cubic-bezier(.34,1.56,.64,1),height .4s cubic-bezier(.34,1.56,.64,1),border-color .3s}
+.cur.link .cur-star svg{width:32px;height:32px;animation:spinstar 1.6s linear infinite}
+.cur.link .cur-halo span{width:68px;height:68px;border-color:var(--pink)}
+.cur.card .cur-halo span{width:56px;height:56px;border-style:dashed;animation:spin 8s linear infinite}
+.cur.down .cur-star svg{width:16px;height:16px}
+@keyframes spinstar{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.cur-trail,.cur-burst{position:fixed;z-index:9998;pointer-events:none;font-size:12px;line-height:1;color:var(--pink);transform:translate(-50%,-50%)}
-.cur-trail:nth-child(odd){color:var(--accent)}
-.cur-trail{animation:trail .8s ease-out forwards}
-@keyframes trail{from{opacity:.9;transform:translate(-50%,-50%) scale(1) rotate(0)}to{opacity:0;transform:translate(-50%,calc(-50% + 18px)) scale(.3) rotate(var(--r))}}
-.cur-burst{font-size:14px;animation:burst .7s cubic-bezier(.2,.8,.3,1) forwards}
-.cur-burst:nth-child(3n){color:var(--accent)}
-@keyframes burst{from{opacity:1;transform:translate(-50%,-50%) scale(.4)}60%{opacity:1}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1) rotate(var(--r))}}
+.star-trail,.star-burst,.star-flash{position:fixed;z-index:9998;pointer-events:none;line-height:0;transform:translate(-50%,-50%)}
+.star-trail svg,.star-burst svg{display:block;filter:drop-shadow(0 0 4px currentColor)}
+[data-theme="light"] .star-trail svg,[data-theme="light"] .star-burst svg{filter:drop-shadow(0 0 1px rgba(90,40,120,.45)) drop-shadow(0 0 4px currentColor)}
+.star-trail{animation:startrail .9s ease-out forwards}
+@keyframes startrail{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2) rotate(var(--r))}}
+.star-burst{animation:starburst .8s cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes starburst{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}50%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.9) rotate(var(--r))}}
+.star-flash svg{display:block;opacity:.85;filter:blur(1px) drop-shadow(0 0 12px currentColor)}
+.star-flash{animation:starflash .5s ease-out forwards}
+@keyframes starflash{from{opacity:1;transform:translate(-50%,-50%) scale(.2) rotate(0)}to{opacity:0;transform:translate(-50%,-50%) scale(1.4) rotate(90deg)}}
