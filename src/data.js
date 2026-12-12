@@ -50,7 +50,7 @@ export const experience = [
   {
     title: 'Software Engineer',
     company: 'Freelance',
-    when: 'Remote · UAE client',
+    when: 'Jan 2024 — Dec 2024 · Remote, UAE client',
     summary: 'I built two full React.js applications for a client in the UAE.',
     points: [
       'Built a case management dashboard with separate client and admin panels.',
