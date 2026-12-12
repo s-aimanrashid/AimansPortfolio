@@ -349,3 +349,6 @@ section.alt::after{left:-180px;right:auto;background:var(--accent);opacity:.07}
 .pill.gold{background:linear-gradient(135deg,#ffd66b,#ffb27a);color:#4a2a00;font-weight:600;box-shadow:0 6px 16px -8px #f0a20b}
 @media (prefers-reduced-motion:reduce){.reveal .chip{opacity:1;transform:none}}
 .job-card > p{color:var(--muted);margin:10px 0 18px;max-width:760px}
+.hero{padding-top:56px}
+.hero .tag{margin-bottom:22px}
+@media (max-width:560px){.hero{padding-top:36px}.logo{font-size:18px}}

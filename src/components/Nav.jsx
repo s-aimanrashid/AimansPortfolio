@@ -21,7 +21,7 @@ export default function Nav() {
   return (
     <nav>
       <div className="wrap">
-        <a href="#top" className="logo">{profile.short}<span>.</span></a>
+        <a href="#top" className="logo">{profile.name}<span>.</span></a>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
           <div className={`links${open ? ' open' : ''}`}>
             {links.map(([href, label]) => (
