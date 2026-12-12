@@ -484,3 +484,8 @@ section.alt{background:var(--bg);border-block:1px solid var(--border)}
 
 /* Plain hero background */
 .hero-bg,.floaties{display:none!important}
+
+/* Frosty blue background */
+:root,[data-theme="dark"]{--bg:#0a111c;--bg-2:#101a28;--card:#131f30;--border:#1f2d42;--muted:#9aa8bd}
+[data-theme="light"]{--bg:#eef5fc;--bg-2:#e3eef9;--card:#ffffff;--border:#d6e3f2;--muted:#5d6b80}
+body{background:var(--bg)}
