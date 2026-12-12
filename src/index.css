@@ -260,21 +260,6 @@ section.alt{background:var(--bg-2)}
 .contact{background:radial-gradient(600px circle at 20% 0%,var(--pink-soft),transparent 60%),var(--bg-2)}
 
 /* ───────── star cursor ───────── */
-.fun-cursor,.fun-cursor *{cursor:none!important}
-.cur{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .25s}
-.cur.on{opacity:1}
-.cur-star,.cur-halo{position:fixed;left:0;top:0;will-change:transform}
-.cur-star svg{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 6px rgba(255,190,220,.9)) drop-shadow(0 0 14px rgba(185,164,255,.6));animation:twinkle 2.4s ease-in-out infinite;transition:width .35s cubic-bezier(.34,1.56,.64,1),height .35s cubic-bezier(.34,1.56,.64,1)}
-[data-theme="light"] .cur-star svg{filter:drop-shadow(0 0 1px rgba(90,40,120,.55)) drop-shadow(0 0 8px rgba(224,96,154,.55))}
-@keyframes twinkle{0%,100%{transform:translate(-50%,-50%) rotate(0) scale(1)}50%{transform:translate(-50%,-50%) rotate(45deg) scale(.82)}}
-.cur-halo span{position:absolute;width:44px;height:44px;border-radius:50%;transform:translate(-50%,-50%);
-  background:radial-gradient(circle,rgba(255,179,209,.28),rgba(185,164,255,.14) 45%,transparent 70%);border:1px solid rgba(255,179,209,.25);
-  transition:width .4s cubic-bezier(.34,1.56,.64,1),height .4s cubic-bezier(.34,1.56,.64,1),border-color .3s}
-.cur.is-link .cur-star svg{width:32px;height:32px;animation:spinstar 1.6s linear infinite}
-.cur.is-link .cur-halo span{width:68px;height:68px;border-color:var(--pink)}
-.cur.is-card .cur-halo span{width:56px;height:56px;border-style:dashed;animation:spin 8s linear infinite}
-.cur.is-down .cur-star svg{width:16px;height:16px}
-@keyframes spinstar{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .star-trail,.star-burst,.star-flash{position:fixed;z-index:9998;pointer-events:none;line-height:0;transform:translate(-50%,-50%)}
 .star-trail svg,.star-burst svg{display:block;filter:drop-shadow(0 0 4px currentColor)}
@@ -362,3 +347,10 @@ h1,h2,h3{letter-spacing:-.025em;font-weight:700}
 .logo{font-weight:700;letter-spacing:-.02em}
 .mq-item{font-weight:600;letter-spacing:-.02em}
 .stat b.gold-text{background-image:linear-gradient(120deg,#e9a100,#ffcf5a 45%,#d98a00)}
+
+/* ───────── polished pass ───────── */
+.floaties span{opacity:.35!important;font-size:14px!important}
+.h-ico{color:#fff;background:linear-gradient(135deg,var(--accent),var(--pink));box-shadow:0 8px 18px -8px var(--pink)}
+.star-trail{opacity:.75}
+.star-trail svg,.star-burst svg{filter:none}
+[data-theme="dark"] .star-trail svg,[data-theme="dark"] .star-burst svg{filter:drop-shadow(0 0 3px currentColor)}

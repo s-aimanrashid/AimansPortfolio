@@ -7,7 +7,7 @@ const icons = {
   Frontend: '</>',
   Backend: '{ }',
   'State & data': '⚡',
-  'UI libraries': '✿',
+  'UI libraries': '◧',
   'Design & workflow': '✎',
   'Also familiar': '✦',
 }

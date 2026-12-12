@@ -67,7 +67,7 @@ export default function Hero() {
         </Rise>
         <KawaiiText as="h1" delay={0.2}>{headline}</KawaiiText>
         <Rise delay={1.1} className="lead">
-          <span className="nowrap-line">Hi, I'm {profile.name} ✿ a software engineer building with{' '}
+          <span className="nowrap-line">Hi, I'm {profile.name}, a software engineer building with{' '}
           <WordRotate words={['React.js', 'Next.js', 'TypeScript', 'Spring Boot', 'PostgreSQL']} /></span>
           <br />I build payment flows, admin portals and bilingual experiences that hold up under real users and real data.
         </Rise>

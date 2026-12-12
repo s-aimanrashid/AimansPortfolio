@@ -3,11 +3,11 @@ import { motion, useReducedMotion } from 'motion/react'
 // Little floating stickers behind the hero for a soft, playful feel.
 const bits = [
   { ch: '✦', x: '8%', y: '18%', s: 22, d: 0 },
-  { ch: '♡', x: '88%', y: '14%', s: 26, d: 0.6 },
-  { ch: '✿', x: '80%', y: '70%', s: 24, d: 1.2 },
+  { ch: '✧', x: '88%', y: '14%', s: 26, d: 0.6 },
+  { ch: '✦ ', x: '80%', y: '70%', s: 24, d: 1.2 },
   { ch: '✧', x: '14%', y: '78%', s: 18, d: 0.3 },
-  { ch: '⌘', x: '62%', y: '8%', s: 16, d: 0.9 },
-  { ch: '{ }', x: '93%', y: '44%', s: 15, d: 1.5 },
+  { ch: '·✦', x: '62%', y: '8%', s: 16, d: 0.9 },
+  { ch: '✧ ', x: '93%', y: '44%', s: 15, d: 1.5 },
 ]
 
 export default function Floaties() {

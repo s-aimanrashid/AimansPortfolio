@@ -31,7 +31,7 @@ export default function About() {
           </p>
         </div>
         <ul className="facts spot reveal" onMouseMove={spotlight}>
-          <li className="facts-title"><span>✿ Quick facts</span></li>
+          <li className="facts-title"><span>Quick facts</span></li>
           {facts.map(([k, v]) => (
             <li key={k}><span>{k}</span><span>{v}</span></li>
           ))}
