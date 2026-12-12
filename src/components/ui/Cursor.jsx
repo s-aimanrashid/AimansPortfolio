@@ -5,8 +5,8 @@ import { useEffect } from 'react'
 // On touch screens a tap gives the starburst and a drag leaves the trail.
 // Nothing runs when the visitor prefers reduced motion.
 const STAR = 'M12 0C12.9 6.6 17.4 11.1 24 12C17.4 12.9 12.9 17.4 12 24C11.1 17.4 6.6 12.9 0 12C6.6 11.1 11.1 6.6 12 0Z'
-const DARK = ['#ffd66b', '#ffb3d1', '#c9b8ff', '#ffffff']
-const LIGHT = ['#e9a100', '#e0609a', '#7c5cf0', '#c84fd8']
+const DARK = ['#ffd66b', '#8fc1ff', '#c9b8ff', '#ffffff']
+const LIGHT = ['#e9a100', '#2f7cf6', '#6a45e8', '#0ea5e9']
 const rand = (a, b) => a + Math.random() * (b - a)
 
 function spawnStar(x, y, cls, size, vars) {

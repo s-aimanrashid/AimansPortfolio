@@ -366,3 +366,11 @@ section.alt{background:var(--bg);border-block:1px solid var(--border)}
 .b1{opacity:.08}.b2{opacity:.08}
 .marquee{background:transparent}
 .cred{color:var(--accent);font-weight:500}.cred:hover{text-decoration:underline}
+
+/* ───────── palette: violet + blue ───────── */
+:root,[data-theme="dark"]{--accent:#a594ff;--accent-2:#7cb8ff;--pink:#5ea2ff;--lilac:#8b7bff;--accent-soft:rgba(165,148,255,.13);--pink-soft:rgba(94,162,255,.13)}
+[data-theme="light"]{--accent:#6a45e8;--accent-2:#2563eb;--pink:#2f7cf6;--lilac:#8b5cf6;--accent-soft:rgba(106,69,232,.08);--pink-soft:rgba(47,124,246,.09)}
+.card::after{background:linear-gradient(90deg,var(--accent),var(--pink),#38bdf8)}
+.skill-box:nth-child(3n+2) .skill-ico{background:linear-gradient(135deg,var(--pink),#38bdf8)}
+.b2{background:#7dd3fc}
+.btn.primary{background:linear-gradient(135deg,var(--lilac),var(--accent) 45%,var(--pink))}
