@@ -64,18 +64,37 @@ export default function Cursor() {
       }
       spawnStar(e.clientX, e.clientY, 'star-flash', 46, {})
     }
+    // Scrolling moves the page under a still mouse: refresh the hover state
+    // and keep the star trail going so the cursor feels alive everywhere.
+    let lastScroll = 0
+    const scroll = () => {
+      const cx = x.get(), cy = y.get()
+      if (cx < 0) return
+      const el = document.elementFromPoint(cx, cy)
+      setMode(m => (m === 'down' ? m : el?.closest('a, button, .filter') ? 'link' : el?.closest('.spot') ? 'card' : ''))
+      const now = performance.now()
+      if (now - lastScroll > 45) {
+        lastScroll = now
+        spawnStar(cx + rand(-10, 10), cy + rand(-10, 10), 'star-trail', rand(6, 12), {
+          '--dx': `${rand(-16, 16)}px`, '--dy': `${rand(-30, 30)}px`, '--r': `${rand(-120, 120) | 0}deg`,
+          animationDuration: `${rand(0.6, 1)}s`,
+        })
+      }
+    }
     const up = () => setMode('')
     const leave = () => setVisible(false)
 
     window.addEventListener('mousemove', move, { passive: true })
     window.addEventListener('mousedown', down)
     window.addEventListener('mouseup', up)
+    window.addEventListener('scroll', scroll, { passive: true })
     document.addEventListener('mouseleave', leave)
     return () => {
       document.documentElement.classList.remove('fun-cursor')
       window.removeEventListener('mousemove', move)
       window.removeEventListener('mousedown', down)
       window.removeEventListener('mouseup', up)
+      window.removeEventListener('scroll', scroll)
       document.removeEventListener('mouseleave', leave)
     }
   }, [enabled, x, y])
