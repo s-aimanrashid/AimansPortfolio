@@ -69,7 +69,7 @@ export default function ChatBot() {
               <span className="chat-avatar"><Spark /></span>
               <div>
                 <b>Ask about {profile.short}</b>
-                <small><i className="chat-dot" /> AI assistant · answers from her portfolio</small>
+                <small><i className="chat-dot" /> AI assistant · online</small>
               </div>
               <button className="chat-x" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
             </div>
