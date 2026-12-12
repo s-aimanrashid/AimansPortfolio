@@ -5,7 +5,13 @@ import { education, awards, certifications } from '../data'
 function Row({ item }) {
   return (
     <div className="row">
-      <div><b>{item.title}</b><small>{item.place}</small></div>
+      <div>
+        <b>{item.title}</b>
+        <small>
+          {item.place}
+          {item.url && <> · <a className="cred" href={item.url} target="_blank" rel="noopener">Show credential ↗</a></>}
+        </small>
+      </div>
       {item.meta && (
         <div className="r">
           {item.meta.map(m => <span key={m} className={/gold|1st/i.test(m) ? 'pill gold' : 'pill'}>{/gold|1st/i.test(m) && '★ '}{m}</span>)}

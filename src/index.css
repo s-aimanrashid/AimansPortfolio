@@ -365,3 +365,4 @@ section.alt{background:var(--bg);border-block:1px solid var(--border)}
 .b3{display:none}
 .b1{opacity:.08}.b2{opacity:.08}
 .marquee{background:transparent}
+.cred{color:var(--accent);font-weight:500}.cred:hover{text-decoration:underline}

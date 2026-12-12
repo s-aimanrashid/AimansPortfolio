@@ -229,10 +229,14 @@ export const awards = [
 ]
 
 export const certifications = [
-  { title: 'Front‑End Development Bootcamp', place: 'DevTown' },
-  { title: 'Responsive Web Development', place: 'Udemy' },
-  { title: 'Software Engineering & Java Programming', place: 'NED Academy' },
-  { title: 'Software Testing', place: 'Great Learning' },
-  { title: 'Power BI for Beginners', place: 'Coursera Project Network' },
-  { title: 'Fundamentals of Network Security', place: 'Udemy' },
+  { title: 'Foundations: Data, Data, Everywhere', place: 'Google', meta: ['Jul 2026'], url: 'https://coursera.org/share/9c4247f3e1bb65c1bd120cc6437ff5f8' },
+  { title: 'Foundations of User Experience (UX) Design', place: 'Google', meta: ['Jul 2026'], url: 'https://www.coursera.org/account/accomplishments/records/XLQ6YMK7CSXC' },
+  { title: 'Kafka Basics', place: 'Great Learning', meta: ['Feb 2026'] },
+  { title: 'Introduction to Relational Database and SQL', place: 'Coursera', meta: ['Nov 2025'], url: 'https://coursera.org/share/b64c6b526e17830d987d2b5c41d9926c' },
+  { title: 'Power BI for Beginners: Build your First Report', place: 'Coursera', meta: ['Mar 2025'], url: 'https://www.coursera.org/account/accomplishments/records/S1CXOPLGDLGA' },
+  { title: 'Software Testing', place: 'Great Learning', meta: ['Jul 2024'] },
+  { title: 'Responsive Web Development', place: 'Udemy', meta: ['Jul 2023'], url: 'https://www.udemy.com/certificate/UC-54358774-0160-4be7-acf0-ce3cc62cc319/' },
+  { title: 'Fundamentals of Network Security', place: 'Udemy', meta: ['Jul 2023'], url: 'https://www.udemy.com/certificate/UC-c441f607-8d46-40d9-bc5b-67bc211c6204/' },
+  { title: 'Front‑End Web Development Bootcamp (JavaScript & React.js)', place: 'DevTown' },
+  { title: 'Software Engineering & Java Programming', place: 'NED Academy, NED University' },
 ]
