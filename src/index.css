@@ -354,3 +354,7 @@ h1,h2,h3{letter-spacing:-.025em;font-weight:700}
 .star-trail{opacity:.75}
 .star-trail svg,.star-burst svg{filter:none}
 [data-theme="dark"] .star-trail svg,[data-theme="dark"] .star-burst svg{filter:drop-shadow(0 0 3px currentColor)}
+
+/* no hover background glow: cards just lift with a soft border */
+.spot::before{display:none}
+.row:hover{background:transparent}
