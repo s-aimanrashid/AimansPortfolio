@@ -359,3 +359,9 @@ h1,h2,h3{letter-spacing:-.025em;font-weight:700}
 .spot::before{display:none}
 .row:hover{background:transparent}
 section::after{display:none}
+
+/* lighter backgrounds: no tinted bands or purple glow */
+section.alt{background:var(--bg);border-block:1px solid var(--border)}
+.b3{display:none}
+.b1{opacity:.08}.b2{opacity:.08}
+.marquee{background:transparent}
