@@ -1,3 +1,4 @@
+import KawaiiText from './ui/KawaiiText'
 import { experience } from '../data'
 import Chips from './Chips'
 
@@ -6,7 +7,7 @@ export default function Experience() {
     <section id="experience" className="alt">
       <div className="wrap">
         <div className="eyebrow reveal">experience</div>
-        <h2 className="sec-title reveal">Where I've worked</h2>
+        <KawaiiText as="h2" className="sec-title" inView stagger={0.018}>{"Where I've worked"}</KawaiiText>
         <p className="sec-sub reveal">From design internships to production banking software.</p>
 
         <div className="timeline">

@@ -1,6 +1,8 @@
+import KawaiiText from './ui/KawaiiText'
 import { useState } from 'react'
 import { projects, filters } from '../data'
 import Chips from './Chips'
+import { spotlight } from './ui/Spotlight'
 
 function Point({ p }) {
   if (typeof p === 'string') return <li>{p}</li>
@@ -9,10 +11,10 @@ function Point({ p }) {
 
 function ProjectCard({ project, hidden }) {
   const [open, setOpen] = useState(false)
-  const cls = ['card', 'reveal', project.wide && 'wide', hidden && 'hide'].filter(Boolean).join(' ')
+  const cls = ['card', 'spot', 'reveal', project.wide && 'wide', hidden && 'hide'].filter(Boolean).join(' ')
 
   return (
-    <article className={cls}>
+    <article className={cls} onMouseMove={spotlight}>
       <div className="kind">{project.kind}</div>
       <h3>{project.title}</h3>
       <p>{project.summary}</p>
@@ -51,7 +53,7 @@ export default function Projects() {
     <section id="work">
       <div className="wrap">
         <div className="eyebrow reveal">selected work</div>
-        <h2 className="sec-title reveal">Things I've built</h2>
+        <KawaiiText as="h2" className="sec-title" inView stagger={0.018}>{"Things I've built"}</KawaiiText>
         <p className="sec-sub reveal">
           Production work from my job, plus my own projects. Client code is private, so these are write-ups of what I built.
         </p>

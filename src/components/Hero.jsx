@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import { profile, stats, RESUME_URL } from '../data'
+import KawaiiText from './ui/KawaiiText'
+import WordRotate from './ui/WordRotate'
+import Marquee from './ui/Marquee'
+import Floaties from './ui/Floaties'
+import { spotlight } from './ui/Spotlight'
 
 function CountUp({ value, suffix = '' }) {
   const ref = useRef(null)
@@ -26,30 +32,60 @@ function CountUp({ value, suffix = '' }) {
   return <b ref={ref}>{n.toLocaleString('en-US')}{suffix}</b>
 }
 
+const headline = [
+  { text: 'I build ' },
+  { text: 'banking', em: true },
+  { text: ' & ' },
+  { text: 'e‑commerce', em: true },
+  { text: ' software people can trust.' },
+]
+
+const stack = ['React.js', 'Next.js', 'TypeScript', 'Java', 'Spring Boot', 'PostgreSQL', 'Redux Toolkit', 'Tailwind CSS', 'Material UI', 'Figma', 'CI/CD']
+
+function Rise({ delay, children, className }) {
+  const reduce = useReducedMotion()
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? false : { opacity: 0, y: 18, filter: 'blur(6px)' }}
+      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      transition={{ delay, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
 export default function Hero() {
   return (
     <header className="hero" id="top">
-      <div className="wrap">
-        <div className="tag reveal"><span className="dot" /> {profile.role} · {profile.location}</div>
-        <h1 className="reveal">I build <em>banking</em> &amp; <em>e‑commerce</em> software people can trust.</h1>
-        <p className="lead reveal">
-          Hi, I'm {profile.name}, a software engineer working in React.js, Next.js, TypeScript and Java Spring Boot.
-          I build payment flows, admin portals and bilingual experiences that hold up under real users and real data.
-        </p>
-        <div className="btns reveal">
-          <a className="btn primary" href="#work">See my work ↓</a>
+      <div className="hero-bg" aria-hidden="true"><span className="blob b1" /><span className="blob b2" /><span className="blob b3" /></div>
+      <Floaties />
+      <div className="wrap hero-inner">
+        <Rise delay={0.05}>
+          <div className="tag"><span className="dot" /> Open to opportunities · {profile.location}</div>
+        </Rise>
+        <KawaiiText as="h1" delay={0.2}>{headline}</KawaiiText>
+        <Rise delay={1.1} className="lead">
+          <span className="nowrap-line">Hi, I'm {profile.name} ✿ a software engineer building with{' '}
+          <WordRotate words={['React.js', 'Next.js', 'TypeScript', 'Spring Boot', 'PostgreSQL']} /></span>
+          <br />I build payment flows, admin portals and bilingual experiences that hold up under real users and real data.
+        </Rise>
+        <Rise delay={1.3} className="btns">
+          <a className="btn primary shine" href="#work">See my work <span className="btn-ico">↓</span></a>
           <a className="btn" href={RESUME_URL} target="_blank" rel="noopener">Download CV</a>
           <a className="btn" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
-        </div>
-        <div className="stats reveal">
+        </Rise>
+        <Rise delay={1.5} className="stats">
           {stats.map(s => (
-            <div className="stat" key={s.label}>
+            <div className="stat spot" key={s.label} onMouseMove={spotlight}>
               {s.display ? <b>{s.display}</b> : <CountUp value={s.value} suffix={s.suffix} />}
               <span>{s.label}</span>
             </div>
           ))}
-        </div>
+        </Rise>
       </div>
+      <Rise delay={1.7}><Marquee items={stack} /></Rise>
     </header>
   )
 }

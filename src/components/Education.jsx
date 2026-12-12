@@ -1,3 +1,4 @@
+import KawaiiText from './ui/KawaiiText'
 import { education, awards, certifications } from '../data'
 
 function Row({ item }) {
@@ -18,7 +19,7 @@ export default function Education() {
     <section id="education">
       <div className="wrap">
         <div className="eyebrow reveal">background</div>
-        <h2 className="sec-title reveal">Education &amp; recognition</h2>
+        <KawaiiText as="h2" className="sec-title" inView stagger={0.018}>{'Education & recognition'}</KawaiiText>
         <div className="two" style={{ marginTop: 40 }}>
           <div className="list-card reveal">
             <h3>Education</h3>

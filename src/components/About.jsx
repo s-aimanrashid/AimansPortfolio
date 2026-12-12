@@ -1,3 +1,4 @@
+import KawaiiText from './ui/KawaiiText'
 import { facts } from '../data'
 
 export default function About() {
@@ -6,7 +7,7 @@ export default function About() {
       <div className="wrap about-grid">
         <div className="reveal">
           <div className="eyebrow">about me</div>
-          <h2 className="sec-title">Clean components, careful flows.</h2>
+          <KawaiiText as="h2" className="sec-title" inView stagger={0.018}>Clean components, careful flows.</KawaiiText>
           <p>
             I'm a <strong>software engineer</strong> who works across React on the frontend and Java Spring Boot with PostgreSQL on the backend. Since December 2024 I've worked at{' '}
             <strong>CloudAsset</strong> on products for <strong>a commercial bank</strong> and <strong>an e‑commerce platform</strong>,{' '}
