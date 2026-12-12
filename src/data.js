@@ -14,7 +14,7 @@ export const profile = {
 export const stats = [
   { value: 3, label: 'years of software engineering experience' },
   { value: 1000, suffix: '+', label: 'localized strings (English ↔ Urdu)' },
-  { display: '1st', label: 'position holder, BS Software Engineering' },
+  { display: 'Gold', gold: true, label: 'medalist, 1st position in BS Software Engineering' },
   { display: '3.58', label: 'CGPA, BS Software Engineering' },
 ]
 
@@ -216,13 +216,13 @@ export const skills = [
 
 export const education = [
   { title: 'MS Computer Science & Information Technology', place: 'NED University of Engineering and Technology' },
-  { title: 'BS Software Engineering', place: 'UBIT, University of Karachi', meta: ['Dec 2020 – Dec 2024', 'CGPA 3.58', '1st Position'] },
+  { title: 'BS Software Engineering', place: 'UBIT, University of Karachi', meta: ['Dec 2020 – Dec 2024', 'CGPA 3.58', 'Gold Medalist · 1st Position'] },
   { title: 'Intermediate (Pre‑Engineering)', place: 'BAMM P.E.C.H.S College for Women', meta: ['2020', '85.82% A+'] },
   { title: 'Matriculation (Computer Science)', place: 'White House Grammar School', meta: ['2018', '89.29% A+'] },
 ]
 
 export const awards = [
-  { title: '1st Position Holder, BS Software Engineering', place: 'University of Karachi', meta: ['2024'] },
+  { title: 'Gold Medalist, 1st Position in BS Software Engineering', place: 'University of Karachi', meta: ['2024'] },
   { title: "PM's Merit-Based Laptop Scheme", place: 'Higher Education Commission', meta: ['2024'] },
   { title: 'Top position, all campuses', place: 'White House Grammar School', meta: ['2018'] },
   { title: 'Highest Achiever', place: 'Adamjee Coaching Centre', meta: ['2018'] },

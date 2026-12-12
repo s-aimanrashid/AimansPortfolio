@@ -8,7 +8,7 @@ function Row({ item }) {
       <div><b>{item.title}</b><small>{item.place}</small></div>
       {item.meta && (
         <div className="r">
-          {item.meta.map(m => <span key={m} className={/1st/i.test(m) ? 'pill gold' : 'pill'}>{/1st/i.test(m) && '★ '}{m}</span>)}
+          {item.meta.map(m => <span key={m} className={/gold|1st/i.test(m) ? 'pill gold' : 'pill'}>{/gold|1st/i.test(m) && '🥇 '}{m}</span>)}
         </div>
       )}
     </div>

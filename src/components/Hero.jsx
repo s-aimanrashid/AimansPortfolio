@@ -79,7 +79,7 @@ export default function Hero() {
         <Rise delay={1.5} className="stats">
           {stats.map(s => (
             <div className="stat spot" key={s.label} onMouseMove={spotlight}>
-              {s.display ? <b>{s.display}</b> : <CountUp value={s.value} suffix={s.suffix} />}
+              {s.display ? <b className={s.gold ? 'gold-text' : undefined}>{s.display}</b> : <CountUp value={s.value} suffix={s.suffix} />}
               <span>{s.label}</span>
             </div>
           ))}

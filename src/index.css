@@ -361,3 +361,4 @@ h1,h2,h3{letter-spacing:-.025em;font-weight:700}
 .card h3,.job h3,.skill-box h3,.list-card h3{font-weight:600}
 .logo{font-weight:700;letter-spacing:-.02em}
 .mq-item{font-weight:600;letter-spacing:-.02em}
+.stat b.gold-text{background-image:linear-gradient(120deg,#e9a100,#ffcf5a 45%,#d98a00)}
