@@ -34,6 +34,43 @@ export default function Cursor() {
   const hx = useSpring(x, { stiffness: 200, damping: 20, mass: 0.7 })
   const hy = useSpring(y, { stiffness: 200, damping: 20, mass: 0.7 })
 
+  // Touch screens have no cursor: tap for a starburst, drag for a star trail.
+  useEffect(() => {
+    if (enabled || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let lx = 0, ly = 0
+    const down = e => {
+      if (e.pointerType === 'mouse') return
+      lx = e.clientX; ly = e.clientY
+      const n = 10
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + rand(-0.2, 0.2)
+        const d = rand(34, 64)
+        spawnStar(e.clientX, e.clientY, 'star-burst', rand(8, 15), {
+          '--dx': `${Math.cos(a) * d}px`, '--dy': `${Math.sin(a) * d}px`, '--r': `${rand(-180, 180) | 0}deg`,
+        })
+      }
+      spawnStar(e.clientX, e.clientY, 'star-flash', 40, {})
+    }
+    // touchmove keeps firing while the page scrolls (pointermove does not)
+    const move = e => {
+      const t = e.touches[0]
+      if (!t) return
+      const dx = t.clientX - lx, dy = t.clientY - ly
+      if (dx * dx + dy * dy < 400) return
+      lx = t.clientX; ly = t.clientY
+      spawnStar(t.clientX + rand(-8, 8), t.clientY + rand(-8, 8), 'star-trail', rand(7, 13), {
+        '--dx': `${rand(-14, 14)}px`, '--dy': `${rand(10, 30)}px`, '--r': `${rand(-120, 120) | 0}deg`,
+        animationDuration: `${rand(0.7, 1.1)}s`,
+      })
+    }
+    window.addEventListener('pointerdown', down, { passive: true })
+    window.addEventListener('touchmove', move, { passive: true })
+    return () => {
+      window.removeEventListener('pointerdown', down)
+      window.removeEventListener('touchmove', move)
+    }
+  }, [enabled])
+
   useEffect(() => {
     if (!enabled) return
     document.documentElement.classList.add('fun-cursor')
