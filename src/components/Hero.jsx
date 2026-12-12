@@ -63,7 +63,7 @@ export default function Hero() {
       <Floaties />
       <div className="wrap hero-inner">
         <Rise delay={0.05}>
-          <div className="tag"><span className="dot" /> Open to opportunities · {profile.location}</div>
+          <div className="tag"><span className="dot" /> Open to remote &amp; on‑site roles · {profile.location}</div>
         </Rise>
         <KawaiiText as="h1" delay={0.2}>{headline}</KawaiiText>
         <Rise delay={1.1} className="lead">
