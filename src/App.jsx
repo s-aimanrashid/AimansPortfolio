@@ -8,6 +8,7 @@ import Skills from './components/Skills'
 import Education from './components/Education'
 import Contact from './components/Contact'
 import Cursor from './components/ui/Cursor'
+import ChatBot from './components/ChatBot'
 
 export default function App() {
   useReveal()
@@ -22,6 +23,7 @@ export default function App() {
       <Skills />
       <Education />
       <Contact />
+      <ChatBot />
     </>
   )
 }
