@@ -374,3 +374,60 @@ section.alt{background:var(--bg);border-block:1px solid var(--border)}
 .skill-box:nth-child(3n+2) .skill-ico{background:linear-gradient(135deg,var(--pink),#38bdf8)}
 .b2{background:#7dd3fc}
 .btn.primary{background:linear-gradient(135deg,var(--lilac),var(--accent) 45%,var(--pink))}
+
+/* ───────── mobile / tablet polish ───────── */
+.two > *,.grid > *,.about-grid > *{min-width:0}
+.pill{white-space:normal}
+@media (max-width:880px){
+  .job-card{padding:22px}
+  .card{padding:24px}
+  .list-card{padding:22px}
+  .links{backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 92%,transparent);box-shadow:var(--shadow)}
+  .links a{font-size:16px;color:var(--text)}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  section{padding:56px 0}
+  .sec-sub{margin-bottom:32px}
+  /* hero */
+  .hero h1{font-size:clamp(36px,10.5vw,46px)}
+  .hero .lead{font-size:16px;margin:20px 0 28px}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btns .btn{justify-content:center;padding:13px 14px}
+  .btns .btn.primary{grid-column:1/-1}
+  .stats{gap:10px;margin-top:44px}
+  .stat{padding:16px}
+  .stat b{font-size:28px}
+  .stat span{font-size:12px;line-height:1.45;display:block;margin-top:2px}
+  .marquee{margin-top:48px;padding:14px 0}
+  .mq-item{font-size:18px;padding:0 14px;gap:28px}
+  /* about facts: label above value */
+  .facts{padding:22px}
+  .facts li:not(.facts-title){flex-direction:column;gap:2px}
+  .facts li:not(.facts-title) span:last-child{text-align:left;font-weight:500}
+  .facts li span:first-child{font-size:13px}
+  /* experience */
+  .timeline{margin-left:4px}
+  .job{padding:0 0 24px 20px}
+  .job::before{left:-6px;width:11px;height:11px;top:26px}
+  .job-card{padding:18px}
+  .job h3{font-size:21px}
+  .job-head{flex-direction:column;align-items:flex-start;gap:8px}
+  .job ul li{font-size:15px}
+  /* projects */
+  .filters{gap:8px}
+  .filter{padding:7px 13px;font-size:13px}
+  .card{padding:20px;border-radius:18px}
+  .card h3{font-size:21px}
+  .card.wide .cols{gap:18px}
+  /* skills */
+  .skill-box{padding:20px}
+  /* education: pills under the title */
+  .list-card{padding:18px}
+  .row{flex-direction:column;gap:8px}
+  .row .r{flex-direction:row;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;text-align:left;white-space:normal}
+  /* contact */
+  .contact{padding:48px 20px;border-radius:22px}
+  .contact h2{font-size:30px}
+  .contact .btns{grid-template-columns:1fr}
+}
