@@ -27,7 +27,7 @@ export default function Cursor() {
     window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
-  const [mode, setMode] = useState('') // '', 'link', 'card', 'down'
+  const [mode, setMode] = useState('') // '', 'is-link', 'is-card', 'is-down'
   const [visible, setVisible] = useState(false)
   const x = useMotionValue(-100)
   const y = useMotionValue(-100)
@@ -50,10 +50,10 @@ export default function Cursor() {
         })
       }
       const t = e.target.closest?.('a, button, .filter')
-      setMode(m => (m === 'down' ? m : t ? 'link' : e.target.closest?.('.spot') ? 'card' : ''))
+      setMode(m => (m === 'is-down' ? m : t ? 'is-link' : e.target.closest?.('.spot') ? 'is-card' : ''))
     }
     const down = e => {
-      setMode('down')
+      setMode('is-down')
       const n = 12
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2 + rand(-0.2, 0.2)
@@ -71,7 +71,7 @@ export default function Cursor() {
       const cx = x.get(), cy = y.get()
       if (cx < 0) return
       const el = document.elementFromPoint(cx, cy)
-      setMode(m => (m === 'down' ? m : el?.closest('a, button, .filter') ? 'link' : el?.closest('.spot') ? 'card' : ''))
+      setMode(m => (m === 'is-down' ? m : el?.closest('a, button, .filter') ? 'is-link' : el?.closest('.spot') ? 'is-card' : ''))
       const now = performance.now()
       if (now - lastScroll > 45) {
         lastScroll = now

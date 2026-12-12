@@ -40,7 +40,7 @@ export default function KawaiiText({ as = 'h1', children, className, stagger = 0
   })
 
   const trigger = inView
-    ? { whileInView: 'show', viewport: { once: true, amount: 0.6 } }
+    ? { whileInView: 'show', viewport: { once: true, amount: 'some' } }
     : { animate: 'show' }
 
   return (

@@ -1,6 +1,7 @@
 import KawaiiText from './ui/KawaiiText'
 import { experience } from '../data'
 import Chips from './Chips'
+import { spotlight } from './ui/Spotlight'
 
 export default function Experience() {
   return (
@@ -13,6 +14,7 @@ export default function Experience() {
         <div className="timeline">
           {experience.map(job => (
             <div className="job reveal" key={job.title + job.company}>
+              <div className="job-card spot" onMouseMove={spotlight}>
               <div className="job-head">
                 <h3>{job.title} <span className="co">@ {job.company}</span></h3>
                 <span className="when">{job.when}</span>
@@ -20,6 +22,7 @@ export default function Experience() {
               {job.summary && <p>{job.summary}</p>}
               <ul>{job.points.map(p => <li key={p}>{p}</li>)}</ul>
               <Chips items={job.tech} />
+              </div>
             </div>
           ))}
         </div>

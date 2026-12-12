@@ -1,5 +1,6 @@
 import KawaiiText from './ui/KawaiiText'
 import { facts } from '../data'
+import { spotlight } from './ui/Spotlight'
 
 export default function About() {
   return (
@@ -29,7 +30,8 @@ export default function About() {
             Before that, I did internships in <strong>web development</strong> and <strong>UI/UX design</strong>.
           </p>
         </div>
-        <ul className="facts reveal">
+        <ul className="facts spot reveal" onMouseMove={spotlight}>
+          <li className="facts-title"><span>✿ Quick facts</span></li>
           {facts.map(([k, v]) => (
             <li key={k}><span>{k}</span><span>{v}</span></li>
           ))}
